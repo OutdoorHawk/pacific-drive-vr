@@ -5,6 +5,7 @@ $backup = Join-Path $PSScriptRoot 'GameUserSettings.backup.ini'
 if (-not (Test-Path $backup)) { Copy-Item $ini $backup }
 $values = [ordered]@{
     'DLSSMode' = '3'
+    'CrosshairFadeTime' = '100000.000000'
     'sg.ViewDistanceQuality' = '1'
     'sg.AntiAliasingQuality' = '1'
     'sg.ShadowQuality' = '1'
@@ -14,14 +15,18 @@ $values = [ordered]@{
     'sg.FoliageQuality' = '1'
     'sg.ShadingQuality' = '1'
 }
+$section = '[/Script/PenDriverPro.DrivingGameUserSettings]'
 $text = [IO.File]::ReadAllText($ini)
 foreach ($k in $values.Keys) {
     $pattern = '(?m)^' + [regex]::Escape($k) + '=[^\r\n]*'
-    if ($text -notmatch $pattern) { throw "Key not found: $k" }
+    if ($text -notmatch $pattern) {
+        if ($k -like 'sg.*' -or -not $text.Contains($section)) { throw "Key not found: $k" }
+        $text = $text.Replace($section, "$section`r`n$k=")
+    }
     $text = $text -replace $pattern, "$k=$($values[$k])"
 }
 [IO.File]::WriteAllText($ini, $text)
-Select-String $ini -Pattern '^(DLSSMode|sg\.)' | ForEach-Object Line
+Select-String $ini -Pattern '^(DLSSMode|CrosshairFadeTime|sg\.)' | ForEach-Object Line
 "Backup: $backup"
 
 $uevr = "$env:APPDATA\UnrealVRMod\PenDriverPro-Win64-Shipping\config.txt"
