@@ -1,0 +1,7 @@
+/UEVR/
+/downloads/
+/profile/
+/src-mod/
+*.log
+log-*.txt
+GameUserSettings.backup.ini
