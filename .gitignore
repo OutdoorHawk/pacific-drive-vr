@@ -5,3 +5,5 @@
 *.log
 log-*.txt
 GameUserSettings.backup.ini
+/perf/
+uevr-config.backup.txt
