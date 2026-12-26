@@ -4,6 +4,7 @@ local GAIN = 0.8
 local MAX_STEP = 25.0
 local RECENTER_HOLD = 0.8
 local MAX_PITCH = 85.0
+local MODE_REFRESH = 0.5
 
 local api = uevr.api
 local vr = uevr.params.vr
@@ -16,6 +17,8 @@ local CLASS_NAMES = {
 
 local classes = {}
 local class_retry = 0
+local mode_age = MODE_REFRESH
+local head_mode = false
 
 local active = false
 local loaded_in_car_time = 0
@@ -65,9 +68,14 @@ local function instance(key)
     return class:get_first_object_matching(false)
 end
 
-local function is_head_mode()
-    local value = vr:get_mod_value("VR_AimMethod")
-    return tonumber(string.match(value or "", "%d+")) == AIM_HEAD
+local function is_head_mode(delta)
+    mode_age = mode_age + delta
+    if mode_age >= MODE_REFRESH then
+        mode_age = 0
+        local value = vr:get_mod_value("VR_AimMethod")
+        head_mode = tonumber(string.match(value or "", "%d+")) == AIM_HEAD
+    end
+    return head_mode
 end
 
 local function is_in_car(delta)
@@ -165,7 +173,7 @@ uevr.sdk.callbacks.on_pre_engine_tick(function(engine, delta)
     find_classes(delta)
 
     local car = instance("car")
-    set_active(car ~= nil and vr.is_hmd_active() and is_head_mode() and is_in_car(delta))
+    set_active(car ~= nil and vr.is_hmd_active() and is_head_mode(delta) and is_in_car(delta))
     if not active then return end
 
     local hmd_yaw, hmd_pitch = read_hmd()
@@ -177,6 +185,14 @@ uevr.sdk.callbacks.on_pre_engine_tick(function(engine, delta)
     elseif written_offset ~= nil and math.abs(wrap(read_offset_yaw() - written_offset)) > 0.5 then
         calib_yaw = hmd_yaw
         log("recentered by UEVR")
+    end
+
+    if uevr.params.functions.is_drawing_ui() then
+        view = nil
+        last = nil
+        axes.yaw.command = nil
+        axes.pitch.command = nil
+        return
     end
 
     if view == nil then return end

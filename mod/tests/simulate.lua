@@ -18,6 +18,7 @@ function character:GetPlayerInCarPercent(o) assert(self == character) return per
 local manager = { MainCharacterMovementModeRef = 1 }
 local function class(o) return { get_first_object_matching = function() return o end } end
 local logs = {}
+local menu = false
 uevr = {
     api = { find_uobject = function(_, n)
         if n:find("PlayerCarNew") then return class(car) end
@@ -25,7 +26,10 @@ uevr = {
         return class(character)
     end },
     params = {
-        functions = { log_info = function(m) logs[#logs + 1] = m end },
+        functions = {
+            log_info = function(m) logs[#logs + 1] = m end,
+            is_drawing_ui = function() return menu end,
+        },
         vr = {
             get_mod_value = function(self, name) assert(self == uevr.params.vr and name == "VR_AimMethod", "get_mod_value needs a colon call") return mode .. string.rep("\0", 200) end,
             get_hmd_index = function() return 0 end,
@@ -94,6 +98,20 @@ head.yaw = 30
 for i = 1, 60 do frame() end
 ey = aim_error()
 assert(ey < 0.5, "no recovery from the limit " .. ey)
+menu = true
+frame()
+local menu_yaw, menu_camera = offset_yaw(), cam.yaw
+for i = 1, 60 do
+    head.yaw = 30 + 40 * math.sin(i / 10)
+    frame()
+    assert(math.abs(wrap(offset_yaw() - menu_yaw)) < 0.5, "the menu follows the head")
+end
+assert(math.abs(cam.yaw - menu_camera) < 0.5, "drives the camera while the menu is open")
+menu = false
+head.yaw = 60
+for i = 1, 60 do frame() end
+ey = aim_error()
+assert(ey < 0.5, "no recovery after the menu " .. ey)
 mode = "0"
 local before = cam.yaw
 for i = 1, 5 do frame() end

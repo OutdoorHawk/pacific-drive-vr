@@ -8,7 +8,7 @@ add_compile_options(/MP)
 include(FetchContent)
 FetchContent_Declare(uevr
 	GIT_REPOSITORY "https://github.com/praydog/UEVR"
-	GIT_TAG c25695a8c0ec35b556229046cc7011e27f4d42ee
+	GIT_TAG 1a810f69fe4cab82b352c574763959d4390b84ce
 	GIT_SUBMODULES "dependencies/submodules/glm" "dependencies/submodules/imgui"
 	SOURCE_SUBDIR "not-built"
 )
@@ -46,5 +46,12 @@ target_link_libraries(plugin_renderlib PUBLIC imgui)
 
 file(GLOB_RECURSE PLUGIN_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
 add_library(pacific_drive_plugin SHARED ${PLUGIN_SOURCES})
+target_compile_options(pacific_drive_plugin PRIVATE /utf-8)
 target_include_directories(pacific_drive_plugin PRIVATE include)
 target_link_libraries(pacific_drive_plugin PRIVATE glm plugin_renderlib)
+
+add_executable(motion_tests EXCLUDE_FROM_ALL tests/motion_tests.cpp src/motion/Glove.cpp src/motion/Settings.cpp)
+target_compile_options(motion_tests PRIVATE /utf-8)
+target_compile_features(motion_tests PRIVATE cxx_std_23)
+target_include_directories(motion_tests PRIVATE include)
+target_link_libraries(motion_tests PRIVATE glm imgui)

@@ -9,3 +9,4 @@ GameUserSettings.backup.ini
 uevr-config.backup.txt
 /build/
 /backups/
+/dist/

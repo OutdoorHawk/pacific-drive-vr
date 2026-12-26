@@ -1,0 +1,309 @@
+{
+   "action_manifest_version" : 0,
+   "app_key" : "steam.app.1458140",
+   "bindings" : {
+      "/actions/defaultopenxr" : {
+         "chords" : [],
+         "haptics" : [
+            {
+               "output" : "/actions/defaultopenxr/out/haptic",
+               "path" : "/user/hand/left/output/haptic"
+            },
+            {
+               "output" : "/actions/defaultopenxr/out/haptic",
+               "path" : "/user/hand/right/output/haptic"
+            }
+         ],
+         "poses" : [
+            {
+               "output" : "/actions/defaultopenxr/in/pose",
+               "path" : "/user/hand/left/pose/openxr_aim"
+            },
+            {
+               "output" : "/actions/defaultopenxr/in/grippose",
+               "path" : "/user/hand/left/pose/openxr_grip"
+            },
+            {
+               "output" : "/actions/defaultopenxr/in/pose",
+               "path" : "/user/hand/right/pose/openxr_aim"
+            },
+            {
+               "output" : "/actions/defaultopenxr/in/grippose",
+               "path" : "/user/hand/right/pose/openxr_grip"
+            }
+         ],
+         "skeleton" : [],
+         "sources" : [
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/abuttonright"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/a"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/abuttonleft"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/b"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/bbuttonright"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/x"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/bbuttonleft"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/y"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/dpad_up"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/dpad_up"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/dpad_right"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/dpad_right"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/dpad_down"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/dpad_down"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/dpad_left"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/dpad_left"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/systembutton"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/view"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/systembutton"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/menu"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/grip"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/bumper"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/abuttontouchright"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "click_activate_threshold" : "0.5",
+                  "click_deactivate_threshold" : "0.3",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/grip"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/trigger"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "click_activate_threshold" : "0.3",
+                  "click_deactivate_threshold" : "0.2",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/trigger"
+            },
+            {
+               "inputs" : {
+                  "position" : {
+                     "output" : "/actions/defaultopenxr/in/joystick"
+                  }
+               },
+               "mode" : "joystick",
+               "parameters" : {},
+               "path" : "/user/hand/left/input/thumbstick"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/joystickclick"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/left/input/thumbstick"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/grip"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/bumper"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/abuttontouchleft"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "click_activate_threshold" : "0.5",
+                  "click_deactivate_threshold" : "0.3",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/grip"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/trigger"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "click_activate_threshold" : "0.3",
+                  "click_deactivate_threshold" : "0.2",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/trigger"
+            },
+            {
+               "inputs" : {
+                  "position" : {
+                     "output" : "/actions/defaultopenxr/in/joystick"
+                  }
+               },
+               "mode" : "joystick",
+               "parameters" : {},
+               "path" : "/user/hand/right/input/thumbstick"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/defaultopenxr/in/joystickclick"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {
+                  "force_input" : "click",
+                  "haptic_amplitude" : "0"
+               },
+               "path" : "/user/hand/right/input/thumbstick"
+            }
+         ]
+      }
+   },
+   "category" : "openxr",
+   "controller_type" : "frame_controller",
+   "description" : "Xbox layout, grip holds the steering wheel",
+   "interaction_profile" : "/interaction_profiles/oculus/touch_controller",
+   "name" : "Pacific Drive VR",
+   "options" : {
+      "simulate_hmd" : false,
+      "simulate_rendermodel" : false,
+      "simulated_controller_type" : "oculus_touch"
+   },
+   "simulated_actions" : []
+}

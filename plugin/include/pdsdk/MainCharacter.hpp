@@ -3,6 +3,8 @@
 #include "pdsdk/BaseHandManifestation.hpp"
 #include "uevr/API.hpp"
 
+#include "LateClass.hpp"
+
 using namespace uevr;
 
 class MainCharacter : private API::UObject
@@ -12,21 +14,15 @@ class MainCharacter : private API::UObject
 
 	static API::UClass *static_class()
 	{
-		static auto result = API::get()->find_uobject<API::UClass>(
-			L"BlueprintGeneratedClass "
-			L"/Game/Characters/Player/PDP_MainCharacter.PDP_MainCharacter_C");
-		return result;
+		static LateClass result{L"BlueprintGeneratedClass "
+								L"/Game/Characters/Player/PDP_MainCharacter.PDP_MainCharacter_C"};
+		return result.get();
 	}
 
 	static MainCharacter *get_instance()
 	{
-		auto instance = static_class()->get_first_object_matching<MainCharacter>();
-
-		if(!instance) {
-			API::get()->log_error("MainCharacter::get_instance() returned NULL");
-		}
-
-		return instance;
+		const auto type = static_class();
+		return type ? type->get_first_object_matching<MainCharacter>() : nullptr;
 	}
 
 	float get_player_in_car_percent()

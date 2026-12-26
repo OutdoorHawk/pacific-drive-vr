@@ -1,6 +1,6 @@
 param(
     [string]$ProcessName = 'PenDriverPro-Win64-Shipping',
-    [string]$UevrLog = "$env:APPDATA\UnrealVRMod\PenDriverPro-Win64-Shipping\log.txt",
+    [string]$ProfileDir = "$env:APPDATA\UnrealVRMod\PenDriverPro-Win64-Shipping",
     [int]$MaxSeconds = 3600
 )
 $ErrorActionPreference = 'Stop'
@@ -28,7 +28,12 @@ public static class ThreadNames {
 }
 '@
 
-$outDir = Join-Path $PSScriptRoot 'perf'
+$repo = Split-Path $PSScriptRoot
+$UevrLog = Join-Path $ProfileDir 'log.txt'
+$meter = Join-Path $ProfileDir 'scripts\perf_log.lua'
+Copy-Item -Force (Join-Path $repo 'mod\dev\perf_log.lua') $meter
+$steamvr = Join-Path (Get-ItemProperty 'HKCU:\Software\Valve\Steam').SteamPath 'config\steamvr.vrsettings'
+$outDir = Join-Path $repo 'perf'
 New-Item -ItemType Directory -Force $outDir | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $csv = Join-Path $outDir "$stamp.csv"
@@ -65,7 +70,7 @@ while (-not $game.HasExited -and $clock.Elapsed.TotalSeconds -lt $MaxSeconds) {
 
     $gpu = (& nvidia-smi --query-gpu=utilization.gpu,clocks.gr,power.draw,memory.used,temperature.gpu --format=csv,noheader,nounits | Select-Object -First 1) -split ',\s*'
     $refresh = ''
-    try { $refresh = [math]::Round((Get-Content 'D:\Steam\config\steamvr.vrsettings' -Raw | ConvertFrom-Json).steamvr.preferredRefreshRate) } catch {}
+    try { $refresh = [math]::Round((Get-Content $steamvr -Raw | ConvertFrom-Json).steamvr.preferredRefreshRate) } catch {}
 
     $row = [pscustomobject]@{
         Time = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
@@ -79,6 +84,7 @@ while (-not $game.HasExited -and $clock.Elapsed.TotalSeconds -lt $MaxSeconds) {
     $row | Export-Csv $csv -Append -NoTypeInformation -Encoding UTF8
 }
 
+Remove-Item -Force $meter -ErrorAction SilentlyContinue
 $frames = @{}
 if (Test-Path $UevrLog) {
     $stream = [IO.File]::Open($UevrLog, 'Open', 'Read', 'ReadWrite,Delete')

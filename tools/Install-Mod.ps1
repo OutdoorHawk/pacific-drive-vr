@@ -6,13 +6,14 @@ param(
     [string]$ProfileDir = "$env:APPDATA\UnrealVRMod\PenDriverPro-Win64-Shipping"
 )
 $ErrorActionPreference = 'Stop'
-$backupRoot = Join-Path $PSScriptRoot 'backups'
+$repo = Split-Path $PSScriptRoot
+$backupRoot = Join-Path $repo 'backups'
 $manifestName = 'installed-files.txt'
-$settingsFiles = 'config.txt', 'cameras.txt', 'cvars_data.txt', 'pacific_drive_plugin.ini'
+$settingsFiles = 'config.txt', 'cameras.txt', 'cvars_data.txt', 'user_script.txt', 'pacific_drive_plugin.ini'
 
 if ($List) {
     'Versions:'
-    git -C $PSScriptRoot tag --list 'v*' --sort=-v:refname
+    git -C $repo tag --list 'v*' --sort=-v:refname
     'Backups:'
     if (Test-Path $backupRoot) { Get-ChildItem $backupRoot -Directory | Sort-Object Name -Descending | ForEach-Object Name }
     exit
@@ -31,14 +32,14 @@ try {
     } else {
         if ($Version) {
             $zip = "$stage.zip"
-            git -C $PSScriptRoot archive --format=zip -o $zip $Version mod
+            git -C $repo archive --format=zip -o $zip $Version mod
             if ($LASTEXITCODE) { throw "Version not found: $Version" }
             Expand-Archive $zip "$stage-src"
             Remove-Item $zip
             $mod = "$stage-src\mod"
             $label = $Version
         } else {
-            $mod = Join-Path $PSScriptRoot 'mod'
+            $mod = Join-Path $repo 'mod'
             $label = 'working copy'
         }
         Copy-Item -Recurse -Force "$mod\profile\*" $stage

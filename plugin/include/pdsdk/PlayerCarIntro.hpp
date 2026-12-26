@@ -4,6 +4,8 @@
 
 #include "uevr/API.hpp"
 
+#include "LateClass.hpp"
+
 #include "PlayerCarInterface.hpp"
 
 using namespace uevr;
@@ -14,22 +16,13 @@ class PlayerCarIntro : public PlayerCarInterface<PlayerCarIntro>
 	using PlayerCarInterface::get_full_name;
 
 	// BP_PlayerCar_Intro_C does not exist in normal game object tree, we have to keep looking
-	static inline API::UClass *static_class_inner()
-	{
-		return API::get()->find_uobject<API::UClass>(
-			L"BlueprintGeneratedClass "
-			L"/Game/Characters/PlayerCar/BP_PlayerCar_Intro.BP_PlayerCar_Intro_C");
-	}
-
 	static API::UClass *static_class(bool redo_search = false)
 	{
-		static auto result = static_class_inner();
+		static LateClass result{
+			L"BlueprintGeneratedClass "
+			L"/Game/Characters/PlayerCar/BP_PlayerCar_Intro.BP_PlayerCar_Intro_C"};
 
-		if(!result && redo_search) {
-			result = static_class_inner();
-		}
-
-		return result;
+		return result.get(redo_search);
 	}
 
 	static PlayerCarIntro *get_instance(bool redo_search = false)

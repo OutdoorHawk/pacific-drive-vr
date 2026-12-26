@@ -2,6 +2,8 @@
 
 #include "uevr/API.hpp"
 
+#include "LateClass.hpp"
+
 using namespace uevr;
 
 class MainCharacterManager : private API::UObject
@@ -21,21 +23,16 @@ class MainCharacterManager : private API::UObject
 
 	static API::UClass *static_class()
 	{
-		static auto result = API::get()->find_uobject<API::UClass>(
+		static LateClass result{
 			L"ManagerBlueprintGeneratedClass "
-			L"/Game/Systems/Managers/BP_MainCharacterManager.BP_MainCharacterManager_C");
-		return result;
+			L"/Game/Systems/Managers/BP_MainCharacterManager.BP_MainCharacterManager_C"};
+		return result.get();
 	}
 
 	static MainCharacterManager *get_instance()
 	{
-		auto instance = static_class()->get_first_object_matching<MainCharacterManager>();
-
-		if(!instance) {
-			API::get()->log_error("MainCharacterManager::get_instance() returned NULL");
-		}
-
-		return instance;
+		const auto type = static_class();
+		return type ? type->get_first_object_matching<MainCharacterManager>() : nullptr;
 	}
 
 	const ALS_MovementMode get_main_character_movement_mode()
