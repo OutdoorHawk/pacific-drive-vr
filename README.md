@@ -13,6 +13,32 @@ Motion controls for Pacific Drive in VR, built on top of [UEVR](https://github.c
 - Game menus and HUD that stay in place instead of sticking to your face.
 - VR that turns on by itself when you press Play in Steam.
 
+## In action
+
+### In the car
+
+| Steering with your hands | Turning the ignition key |
+|:---:|:---:|
+| ![Steering with your hands](docs/media/driving.gif) | ![Turning the ignition key](docs/media/ignition.gif) |
+
+| Moving the gear lever | Switching the wipers with the stalk |
+|:---:|:---:|
+| ![Moving the gear lever](docs/media/gear-lever.gif) | ![Switching the wipers with the stalk](docs/media/wipers.gif) |
+
+| Pulling the door open and getting in | Pointing at the map |
+|:---:|:---:|
+| ![Pulling the door open and getting in](docs/media/door.gif) | ![Pointing at the map](docs/media/map.gif) |
+
+### Tools and items
+
+| Switching tools in the right hand | Breaking a door with the impact hammer |
+|:---:|:---:|
+| ![Switching tools in the right hand](docs/media/tools.gif) | ![Breaking a door with the impact hammer](docs/media/hammer.gif) |
+
+| Repairing the car with putty | Cutting up a wreck with the scrapper |
+|:---:|:---:|
+| ![Repairing the car with putty](docs/media/repair.gif) | ![Cutting up a wreck with the scrapper](docs/media/salvage.gif) |
+
 ## Requirements
 
 - Pacific Drive on Steam, Windows, SteamVR.
