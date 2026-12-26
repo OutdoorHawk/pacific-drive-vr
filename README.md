@@ -1,78 +1,108 @@
 # Pacific Drive VR
 
-Доработки VR-режима Pacific Drive поверх [UEVR](https://github.com/praydog/UEVR) 1.05 и профиля [keton/pacific-drive-uevr](https://github.com/keton/pacific-drive-uevr) v0.4.2.
+Motion controls for Pacific Drive in VR, built on top of [UEVR](https://github.com/praydog/UEVR) 1.05 and the [keton/pacific-drive-uevr](https://github.com/keton/pacific-drive-uevr) v0.4.2 profile.
 
-## Установка
+> **Made for Valve Steam Frame.** This is the only headset the mod has been tried on. Other headsets and controllers are untested and may not work.
 
-1. Распаковать пакет `PacificDriveVR-<версия>.zip` туда, где папка останется.
-2. Закрыть игру и SteamVR, запустить `Install.cmd`. Он скачает UEVR 1.05 с GitHub, выберет в нём OpenXR, поставит мод и раскладку Steam Frame.
-3. В Steam открыть Pacific Drive – Свойства – Общие – Параметры запуска и вставить строку, которую покажет установщик:
+## Features
 
-```
-"<папка мода>\Start-VR.cmd" %command%
-```
+- Hands that grab the steering wheel, ignition key, stalks and gear lever.
+- Car doors and trunk that open with a pull of the hand.
+- Tools and items held in the right hand and aimed with it.
+- Laser pointers for screens and panels in the car.
+- Game menus and HUD that stay in place instead of sticking to your face.
+- VR that turns on by itself when you press Play in Steam.
 
-4. В настройках игры отключить помощь камеры водителя.
+## Requirements
 
-После этого кнопка «Играть» запускает игру, и через 10 секунд после появления окна включается VR. Если SteamVR не запущен, игра остаётся на экране, а VR включится, когда подключится шлем. Другая задержка: `"<папка мода>\Start-VR.cmd" -delay 30 %command%`. Без VR играть, убрав строку из параметров запуска.
+- Pacific Drive on Steam, Windows, SteamVR.
+- Valve Steam Frame.
+- [.NET 6 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) for UEVR.
 
-UEVR нужен .NET 6 Desktop Runtime (x64). `Uninstall.cmd` убирает мод и раскладку.
+## Installation
 
-В машине удержание правого стика около секунды сбрасывает центр обзора.
-
-## Контроллеры
-
-Модуль `plugin/src/motion` включается сам, когда контроллеры в руках. Режим прицела UEVR остаётся HMD.
-
-- Руль: поднести руку к ободу и зажать grip. Можно одной или двумя руками, рука держится до отпускания grip. Машина реагирует с инерцией из игры.
-- Ключ, рычаги и селектор передач: поднести руку (дистанция настраивается), зажать grip той же руки – кисть прилипает, отпустить – освобождается. Если рядом и руль, grip берёт то, что ближе к руке; короткая вибрация при подносе значит, что выбран орган управления, а не руль. Рука, которая уже что-то держит, второе не берёт. Луч эти органы не подсвечивает, и бампер их не включает. Ключ: повернуть руку по часовой стрелке и держать, пока крутит стартер, обратно – заглушить. Рычаги слева и справа от руля (фары и дворники): движение вверх или вниз переключает. Селектор: на себя – Drive, от себя – Park. Если кисть на рычагах стоит чуть ближе или дальше ручки, поправить ползунком «Кисть на рычагах: ближе/дальше». Настройки – раздел «Ключ, рычаги, селектор», там же возврат к управлению лучом и бампером.
-- Вне машины всё делает правая рука: подсветка и взаимодействие (RB), инструменты, сканер, удар ногой, бросок и выкладывание предметов. Галочка «Вне машины действует правая рука» в разделе «Общее» возвращает прицел взглядом. Пока в руке предмет, правая кисть скрыта.
-- Двери машины и багажник: навести луч, зажать grip той же руки и потянуть руку на себя – дверь открывается или закрывается, снаружи и изнутри. Насколько тянуть, задаёт ползунок «Потянуть дверь на себя» в разделе «Общее», 0 – сразу по нажатию. Бампер на водительской двери только сажает в машину и высаживает, остальные двери на него не реагируют. Капот открывается бампером. Возврат к бамперу – галочка «Двери машины открывает grip» в разделе «Общее». Работает с раскладкой Steam Frame.
-- Указатель: луч из каждой свободной руки в машине. Взаимодействие (вход и выход, экраны, панели) – бампер той же руки. Подсвечивается одна цель за раз: наводит та рука, у которой есть цель, которая движется или на которой нажали бампер. Если у левого луча цели нет, левый бампер работает как LB.
-- Предметы: лежат в правой руке и действуют по её лучу (фонарь, резак, ракетница, бросок). Подстройка положения, наклона и размера – в меню, раздел «Предметы», запоминается для каждого предмета отдельно.
-- Интерфейс: меню игры открывается перед лицом и стоит на месте, экран игры (HUD) догоняет взгляд только после поворота на заданный угол. Выключается и настраивается в меню, раздел «Интерфейс».
-- Кнопки: левая `view` – инвентарь (как Select/Back на геймпаде, срабатывает при отпускании), правая `menu` – пауза. Удерживать `view` секунду – сброс центра обзора, положения головы и высоты (Recenter View и Set Standing Origin), левый контроллер вибрирует. Удержание дольше двух секунд уходит в игру как долгий Select (радио, ссылки журнала, список заданий).
-- Газ и тормоз – правый и левый триггер.
-- Раскладка Steam Frame ставится скриптом `tools/Set-Bindings.ps1` (SteamVR должен быть закрыт): кнопки как на геймпаде Xbox, бамперы – LB/RB, grip берёт руль и органы управления и открывает двери машины. `Set-Bindings.ps1 -Remove` возвращает стандартную.
-- Без этой раскладки grip работает и как LB/RB, а D-pad – это зажатый левый grip и левый стик.
-- Настройки – окно `Pacific Drive VR` в меню UEVR (Insert или L3+R3): наклон и сдвиг рук, длина и наклон луча, руль, вибрация, проверка кнопок. В шлеме навести на окно контроллер, нажимать курком, листать стиком. Пока меню открыто, прицел головой замирает, чтобы окно стояло на месте. Хранятся в `pacific_drive_plugin.ini`.
-- Модель перчаток берётся из установленного SteamVR.
-
-Проверка математики руля: собрать цель `motion_tests` и запустить `build/Release/motion_tests.exe`.
-
-## Что внутри
-
-- `plugin/` – плагин UEVR: руки, руль, органы управления, двери, предметы, интерфейс.
-- `mod/profile/` – настройки профиля UEVR и собранный плагин. Основаны на профиле keton, лицензия MIT приложена.
-- `mod/scripts/car_head_aim.lua` – прицеливание головой в машине. Проверка на имитации – `mod/tests/simulate.lua`.
-- `mod/steamvr/` – раскладка контроллеров Steam Frame.
-- `tools/Measure-Perf.ps1` – замер скорости: запустить до игры, сводка появится после выхода.
-- `docs/package/` – инструкции, которые попадают в пакет.
-
-## Версии и откат
-
-`main` – готовые версии с метками `v*`, `dev` – разработка. Перед каждой установкой профиль копируется в `backups/`.
+1. Unpack `PacificDriveVR-<version>.zip` into a folder where it will stay.
+2. Close the game and SteamVR, then run `Install.cmd`. It downloads UEVR 1.05 from GitHub, sets it to OpenXR, and installs the mod and the Steam Frame bindings.
+3. In Steam, open Pacific Drive → Properties → General → Launch options and paste the line shown by the installer:
 
 ```
-.\tools\Install-Mod.ps1                    # текущие файлы проекта
-.\tools\Install-Mod.ps1 -KeepSettings      # то же, но не трогать настройки
-.\tools\Install-Mod.ps1 -Version v0.2.0    # вернуть версию по метке
-.\tools\Install-Mod.ps1 -List              # список версий и копий
-.\tools\Install-Mod.ps1 -Backup <имя>      # вернуть копию профиля
+"<mod folder>\Start-VR.cmd" %command%
 ```
 
-`tools/Update-Plugin.ps1` подменяет плагин при запущенной игре. После него в меню UEVR нажать PluginLoader – Reload Plugins.
+4. Turn off driving camera assist in the game settings.
 
-Пакет для других: `.\tools\Build-Package.ps1 -Version v0.3.0`, архив появится в `dist/`.
+Press Play in Steam as usual. VR turns on 10 seconds after the game window appears. If SteamVR is not running, the game stays on the monitor and VR turns on once the headset connects.
 
-## Сборка плагина
+- Longer delay: `"<mod folder>\Start-VR.cmd" -delay 30 %command%`
+- Play without VR: remove the line from the launch options.
+- Update: unpack the new version over the old one and run `Install.cmd` again. Your settings are kept.
+- Uninstall: run `Uninstall.cmd` and clear the launch options.
 
-`plugin/` – исходники keton/pacific-drive-uevr (коммит 784f953) вместе с историей. Нужны Visual Studio 2022 Build Tools с C++. `tools/Build-Plugin.ps1` собирает DLL и кладёт её в `mod/profile/plugins`.
+## Controls
 
-## Проверка скрипта
+### In the car
 
-Нужен Lua 5.4. Аргументы: чувствительность, знак оси Y, предел поворота камеры, сглаживание.
+| Action | How |
+|---|---|
+| Steer | Bring one or both hands to the rim and hold grip |
+| Throttle, brake | Right trigger, left trigger |
+| Start the engine | Grab the key with grip, turn it clockwise and hold while the starter cranks |
+| Stop the engine | Turn the key back |
+| Headlights, wipers | Grab the stalk with grip and move it up or down |
+| Gear lever | Grab with grip, pull for Drive, push for Park |
+| Doors, trunk | Point at the door, hold grip and pull your hand towards you. Works from inside and outside |
+| Screens, panels, getting in and out | Point and press the bumper of the same hand |
+| Hood | Bumper |
 
+Grip takes whatever is closest to the hand. A short vibration means a key, stalk or lever is selected rather than the wheel.
+
+### On foot
+
+The right hand does everything: highlighting, interaction (right bumper), tools, scanner, kicking, throwing and placing items.
+
+### Buttons
+
+| Button | Action |
+|---|---|
+| Left `view`, short press | Inventory |
+| Left `view`, hold for 1 second | Recenter the view and reset the height |
+| Left `view`, hold for over 2 seconds | Long Select in the game: radio, journal links, quest list |
+| Right `menu` | Pause |
+
+The other buttons match an Xbox gamepad, with the bumpers as LB and RB.
+
+## Settings
+
+Open the UEVR menu with Insert or by clicking both sticks, then find the `Pacific Drive VR` window. In the headset, point a controller at it, press with the trigger and scroll with the stick.
+
+You can adjust hand tilt and offset, ray length, wheel lock, grab distances, door pull distance, vibration, HUD behaviour and the position of every held item. Doors and controls can be switched back to the bumper, and aiming on foot back to the head.
+
+The settings window is currently in Russian only.
+
+## Building
+
+You need Visual Studio 2022 Build Tools with C++.
+
+```powershell
+.\tools\Build-Plugin.ps1
+.\tools\Build-Package.ps1 -Version v0.3.0
 ```
-lua mod/tests/simulate.lua 1 -1 120 0
-```
+
+The first command builds the plugin and copies it to `mod/profile/plugins`, the second one puts the package into `dist/`.
+
+| Folder | Contents |
+|---|---|
+| `plugin/` | UEVR plugin source, based on keton/pacific-drive-uevr |
+| `mod/profile/` | UEVR profile and the built plugin |
+| `mod/scripts/` | Head aiming in the car |
+| `mod/steamvr/` | Steam Frame controller bindings |
+| `tools/` | Installation, build and measurement scripts |
+
+Tests: build the `motion_tests` target and run `build/Release/motion_tests.exe`. For the Lua script, run `lua mod/tests/simulate.lua 1 -1 120 0` with Lua 5.4.
+
+## Credits
+
+- [praydog](https://github.com/praydog) – UEVR
+- [keton](https://github.com/keton) – the original Pacific Drive profile and plugin, MIT license included
+
+This is an unofficial fan project, not affiliated with the developers of Pacific Drive or with Valve.
