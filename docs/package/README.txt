@@ -2,8 +2,10 @@
 ================
 
 Motion controls for Pacific Drive in VR, on top of UEVR 1.05 and the
-keton/pacific-drive-uevr profile. Made and tested with Steam Frame.
-The mod menu is in Russian.
+keton/pacific-drive-uevr profile. The mod menu is in Russian.
+
+MADE FOR VALVE STEAM FRAME. This is the only headset the mod has been
+tried on. Other headsets and controllers are untested and may not work.
 
 Install
 -------

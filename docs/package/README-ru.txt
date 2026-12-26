@@ -2,7 +2,10 @@
 ================
 
 Управление руками для Pacific Drive в VR поверх UEVR 1.05 и профиля
-keton/pacific-drive-uevr. Сделано и проверено на Steam Frame.
+keton/pacific-drive-uevr.
+
+МОД СДЕЛАН ДЛЯ VALVE STEAM FRAME. На других шлемах и контроллерах он
+не проверялся и может не работать.
 
 Установка
 ---------
