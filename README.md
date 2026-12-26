@@ -46,7 +46,7 @@ UEVR нужен .NET 6 Desktop Runtime (x64). `Uninstall.cmd` убирает м�
 - `mod/profile/` – настройки профиля UEVR и собранный плагин. Основаны на профиле keton, лицензия MIT приложена.
 - `mod/scripts/car_head_aim.lua` – прицеливание головой в машине. Проверка на имитации – `mod/tests/simulate.lua`.
 - `mod/steamvr/` – раскладка контроллеров Steam Frame.
-- `docs/performance-analysis.md` – разбор скорости. `tools/Measure-Perf.ps1` – замер: запустить до игры, сводка появится после выхода.
+- `tools/Measure-Perf.ps1` – замер скорости: запустить до игры, сводка появится после выхода.
 - `docs/package/` – инструкции, которые попадают в пакет.
 
 ## Версии и откат
