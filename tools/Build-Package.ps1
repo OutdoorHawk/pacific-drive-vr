@@ -12,6 +12,7 @@ New-Item -ItemType Directory -Force "$stage\tools", "$stage\mod" | Out-Null
 
 'Install.cmd', 'Uninstall.cmd', 'Start-VR.cmd' | ForEach-Object { Copy-Item "$repo\$_" $stage }
 Copy-Item "$repo\docs\package\*.txt" $stage
+Copy-Item "$repo\LICENSE" "$stage\LICENSE.txt"
 'Install.ps1', 'Uninstall.ps1', 'Install-Mod.ps1', 'Get-UEVR.ps1', 'Set-Bindings.ps1', 'Start-VR.ps1' |
     ForEach-Object { Copy-Item "$PSScriptRoot\$_" "$stage\tools" }
 'profile', 'scripts', 'steamvr' | ForEach-Object { Copy-Item -Recurse "$repo\mod\$_" "$stage\mod" }

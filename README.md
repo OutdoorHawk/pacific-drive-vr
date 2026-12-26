@@ -129,6 +129,10 @@ Tests: build the `motion_tests` target and run `build/Release/motion_tests.exe`.
 ## Credits
 
 - [praydog](https://github.com/praydog) – UEVR
-- [keton](https://github.com/keton) – the original Pacific Drive profile and plugin, MIT license included
+- [keton](https://github.com/keton) – the original Pacific Drive profile and plugin
+
+## License
+
+[MIT](LICENSE). The original work is copyright keton, the changes are copyright OutdoorHawk. UEVR is downloaded separately and has its own terms.
 
 This is an unofficial fan project, not affiliated with the developers of Pacific Drive or with Valve.
