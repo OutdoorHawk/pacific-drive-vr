@@ -47,6 +47,7 @@ uevr = {
         on_pre_engine_tick = reg("tick"),
         on_early_calculate_stereo_view_offset = reg("view"),
         on_xinput_get_state = reg("pad"),
+        on_lua_event = reg("event"),
     } },
 }
 dofile(arg[0]:gsub("tests[/\\]simulate.lua", "scripts/car_head_aim.lua"))
@@ -90,6 +91,33 @@ r3 = false
 for i = 1, 30 do frame() end
 ey = aim_error()
 assert(ey < 0.5, "recenter failed " .. ey)
+max_drift = 0
+head.yaw = 70
+for i = 1, 60 do
+    if i == 10 then
+        head.yaw = 85
+        local half = -math.rad(head.yaw) / 2
+        offset.x, offset.y, offset.z, offset.w = 0, math.sin(half), 0, math.cos(half)
+    end
+    frame()
+end
+ey = aim_error()
+assert(ey < 0.5 and max_drift < 0.01, ("automatic recenter moved the view %.2f %.2f"):format(ey, max_drift))
+percent, head.yaw = 0, 100
+frame()
+percent = 1
+max_drift = 0
+for i = 1, 60 do frame() end
+assert(max_drift < 0.01, "entering the car moved the view " .. max_drift)
+head.yaw, calib = 45, 45
+cb.event("other", "")
+cb.event("pacific_drive_recenter", "")
+max_drift = 0
+for i = 1, 60 do frame() end
+ey = aim_error()
+assert(ey < 0.5 and max_drift < 0.01, ("button recenter failed %.2f %.2f"):format(ey, max_drift))
+head.yaw, calib = 30, 30
+cb.event("pacific_drive_recenter", "")
 max_drift = 0
 head.yaw = 175
 for i = 1, 60 do frame() end

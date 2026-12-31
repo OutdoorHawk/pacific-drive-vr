@@ -62,6 +62,7 @@ class MotionControls
 		bool grip_pressed{false};
 		PullAction pull{};
 		CarDoor::Target door{};
+		CarDoor::Target near_door{};
 		bool trigger_down{false};
 		bool near_wheel{false};
 		bool shoulder_blocked{false};
@@ -89,7 +90,8 @@ class MotionControls
 	void apply_wheel();
 	void update_cabin(const ViewSpace &space, bool wheel);
 	bool door_by_grip() const;
-	void update_door();
+	void update_door(const ViewSpace &space);
+	glm::vec3 door_pull_way(const ViewSpace &space, const Hand &hand, bool open) const;
 	bool grabbed_by_hand(UObject *highlight) const;
 	void update_highlight();
 	void hook_trace();

@@ -22,7 +22,7 @@ local head_mode = false
 
 local active = false
 local loaded_in_car_time = 0
-local calib_yaw = 0
+local calib_yaw = nil
 local written_offset = nil
 local view = nil
 local last = nil
@@ -158,6 +158,12 @@ local function steer(car, axis, err)
     car[axis.fn](car, command)
 end
 
+local function recenter(yaw, source)
+    calib_yaw = yaw
+    written_offset = nil
+    log(string.format("recentered by %s, yaw=%.1f", source, yaw))
+end
+
 local function set_active(value)
     if value == active then return end
     active = value
@@ -177,17 +183,23 @@ uevr.sdk.callbacks.on_pre_engine_tick(function(engine, delta)
     if not active then return end
 
     local hmd_yaw, hmd_pitch = read_hmd()
+    local menu_open = uevr.params.functions.is_drawing_ui()
 
     r3_time = r3_down and r3_time + delta or 0
-    if r3_time >= RECENTER_HOLD and r3_time - delta < RECENTER_HOLD then
-        calib_yaw = hmd_yaw
-        log("recentered by R3")
+    if calib_yaw == nil then
+        recenter(hmd_yaw, "first entry")
+    elseif r3_time >= RECENTER_HOLD and r3_time - delta < RECENTER_HOLD then
+        recenter(hmd_yaw, "R3")
     elseif written_offset ~= nil and math.abs(wrap(read_offset_yaw() - written_offset)) > 0.5 then
-        calib_yaw = hmd_yaw
-        log("recentered by UEVR")
+        if menu_open then
+            recenter(hmd_yaw, "UEVR menu")
+        else
+            write_offset_yaw(written_offset)
+            log("automatic recenter ignored")
+        end
     end
 
-    if uevr.params.functions.is_drawing_ui() then
+    if menu_open then
         view = nil
         last = nil
         axes.yaw.command = nil
@@ -219,7 +231,7 @@ uevr.sdk.callbacks.on_pre_engine_tick(function(engine, delta)
 end)
 
 uevr.sdk.callbacks.on_early_calculate_stereo_view_offset(function(device, view_index, world_to_meters, position, rotation, is_double)
-    if not active then return end
+    if not active or calib_yaw == nil then return end
 
     local car = instance("car")
     if car == nil then return end
@@ -228,6 +240,12 @@ uevr.sdk.callbacks.on_early_calculate_stereo_view_offset(function(device, view_i
     local local_yaw = wrap(rotation.y - car_yaw)
     view = { yaw = local_yaw, pitch = wrap(rotation.x) }
     write_offset_yaw(local_yaw - calib_yaw)
+end)
+
+uevr.sdk.callbacks.on_lua_event(function(name)
+    if name ~= "pacific_drive_recenter" then return end
+    local yaw = read_hmd()
+    recenter(yaw, "button")
 end)
 
 uevr.sdk.callbacks.on_xinput_get_state(function(retval, user_index, state)

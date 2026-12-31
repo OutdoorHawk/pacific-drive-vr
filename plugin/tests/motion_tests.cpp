@@ -399,7 +399,7 @@ static void button_tests()
 static void door_tests()
 {
 	using Event = PullAction::Event;
-	const glm::vec3 body{0.0f, 1.6f, 0.0f}, reach{0.1f, 1.1f, -0.5f};
+	const glm::vec3 body{0.0f, 0.0f, 1.0f}, reach{0.1f, 1.1f, -0.5f};
 	const auto pulled = [&](float cm) { return reach + glm::vec3{0.0f, -0.05f, cm / 100.0f}; };
 	const float need = 0.06f;
 	PullAction pull;
@@ -422,6 +422,38 @@ static void door_tests()
 	}
 	check(pull.update({true, false, true, reach, body, need}, 0.01f) == Event::none, "old squeeze is forgotten");
 	check(pull.update({true, true, true, reach, body, 0.0f}, 0.01f) == Event::used, "zero distance opens at once");
+	pull = {};
+	pull.update({true, true, true, reach, body, need, true}, 0.01f);
+	check(pull.update({true, false, true, pulled(-8.0f), body, need}, 0.01f) == Event::reversed, "push at the doorway is seen");
+	pull = {};
+	pull.update({true, true, true, reach, body, need, true}, 0.01f);
+	check(pull.update({true, false, true, pulled(8.0f), body, need}, 0.01f) == Event::used, "pull at the doorway is seen");
+
+	const auto gesture = [&](DoorId door, bool open, const glm::vec3 &move) {
+		for(const float yaw : {0.0f, 70.0f, -160.0f}) {
+			const auto space = ViewSpace::make({}, {0.0f, yaw * 0.5f, 0.0f}, {1.0f, 0.0f, 0.0f, 0.0f}, {}, 100.0f, true);
+			const auto car = from_rotator({0.0f, yaw, 0.0f});
+			PullAction action;
+			const auto way = space.to_tracking(car.to_world(door_way(door, open)));
+			action.update({true, true, true, reach, way, need}, 0.01f);
+			const auto hand = reach + space.to_tracking(car.to_world(move)) * 0.1f;
+			if(action.update({true, false, true, hand, way, need}, 0.01f) != Event::used) {
+				return false;
+			}
+		}
+		return true;
+	};
+	const glm::vec3 left{0.0f, -1.0f, 0.0f}, right{0.0f, 1.0f, 0.0f}, back{-1.0f, 0.0f, 0.0f};
+	for(const auto door : {DoorId::front_left, DoorId::rear_left}) {
+		check(gesture(door, false, left) && !gesture(door, false, right), "left door opens outwards only");
+		check(gesture(door, true, right) && !gesture(door, true, left), "left door closes inwards only");
+	}
+	for(const auto door : {DoorId::front_right, DoorId::rear_right}) {
+		check(gesture(door, false, right) && !gesture(door, false, left), "right door opens outwards only");
+		check(gesture(door, true, left) && !gesture(door, true, right), "right door closes inwards only");
+	}
+	check(gesture(DoorId::trunk, false, back) && !gesture(DoorId::trunk, false, -back), "trunk opens backwards only");
+	check(gesture(DoorId::trunk, true, {0.0f, 0.0f, -1.0f}) && !gesture(DoorId::trunk, true, {0.0f, 0.0f, 1.0f}), "trunk closes downwards only");
 
 	ClickLimit click;
 	check(click.update(true, false, 1.0f, 0.4f) && click.update(true, false, 9.0f, 0.4f), "usual click is not limited");

@@ -74,6 +74,7 @@ class HandItem
 	void find_mesh();
 	void measure();
 	void set_blend(float value);
+	void hold_steady(bool steady);
 	void hook_function(const wchar_t *owner, const wchar_t *name, UEVR_UFunction_NativePostFn callback);
 	ItemPose target() const;
 
@@ -87,6 +88,9 @@ class HandItem
 	float m_refresh{0.0f};
 	int m_materials{-1};
 	bool m_held{false};
+	bool m_steady{false};
+	glm::vec3 m_work_location{};
+	Rotator m_work_rotation{};
 	bool m_measured{false};
 	bool m_logged{false};
 	bool m_placed_by_game{false};

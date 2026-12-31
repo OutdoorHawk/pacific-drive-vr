@@ -32,7 +32,7 @@ Another delay, 30 seconds here:
 Controls
 --------
 Wheel, key, stalks, gear lever: bring a hand close and hold grip.
-Doors: point at the door, hold grip and pull the hand towards yourself.
+Doors: put the hand on the door or point at it, hold grip and move it the way the door goes. Outside: pull to open, push to close. Inside: push to open, pull to close. At the open doorway pull towards yourself to get in.
 Get in and out, screens, panels: bumper.
 On foot the right hand aims. Mod settings: Insert or both stick clicks.
 

@@ -231,6 +231,38 @@ void HandItem::set_blend(float value)
 	}
 }
 
+void HandItem::hold_steady(bool steady)
+{
+	if(steady == m_steady || m_name.find("Scrapper") == std::string::npos) {
+		return;
+	}
+	const auto rest = m_item->get_property_data<UObject *>(L"Scene_StartingLoc");
+	const auto work = m_item->get_property_data<UObject *>(L"Scene_UseLoc");
+	if(!rest || !work || !alive(*rest) || !alive(*work)) {
+		return;
+	}
+	const auto location = [](UObject *scene) {
+		return scene->get_property_data<glm::vec3>(L"RelativeLocation");
+	};
+	const auto rotation = [](UObject *scene) {
+		return scene->get_property_data<Rotator>(L"RelativeRotation");
+	};
+	if(!location(*rest) || !rotation(*rest) || !location(*work) || !rotation(*work)) {
+		return;
+	}
+	if(steady) {
+		m_work_location = *location(*work);
+		m_work_rotation = *rotation(*work);
+	}
+	m_steady = steady;
+	const bool done = EngineCall{*work, L"K2_SetRelativeLocationAndRotation"}
+						  .set(L"NewLocation", steady ? *location(*rest) : m_work_location)
+						  .set(L"NewRotation", steady ? *rotation(*rest) : m_work_rotation)
+						  .set(L"bTeleport", (uint8_t)1)
+						  .run();
+	API::get()->log_info("[Item] steady %d, done %d", steady, done);
+}
+
 void HandItem::find_mesh()
 {
 	static const auto type =
@@ -313,6 +345,7 @@ void HandItem::tick(bool held, const ItemTuning &tuning, float centimeter, float
 		m_materials = materials;
 		set_blend(held ? 0.0f : 1.0f);
 	}
+	hold_steady(held);
 	if(held && m_refresh <= 0.0f) {
 		m_refresh = 1.0f;
 		set_blend(0.0f);

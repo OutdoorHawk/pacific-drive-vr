@@ -6,6 +6,7 @@
 
 #include "imgui.h"
 #include "motion/EngineCall.hpp"
+#include "motion/StationView.hpp"
 #include "motion/StillPanel.hpp"
 
 using uevr::API;
@@ -544,29 +545,57 @@ bool MotionControls::door_by_grip() const
 	return settings.door_grip && m_separate_grip && !m_menu_open;
 }
 
-void MotionControls::update_door()
+glm::vec3 MotionControls::door_pull_way(const ViewSpace &space, const Hand &hand, bool open) const
+{
+	if(hand.door.seat) {
+		auto way = m_body - hand.grip_position;
+		way.y = 0.0f;
+		const float length = glm::length(way);
+		return length > 0.05f ? way / length : glm::vec3{0.0f, 1.0f, 0.0f};
+	}
+	EngineCall call{m_car, L"K2_GetActorRotation"};
+	call.run();
+	const auto way = from_rotator(call.get<Rotator>(L"ReturnValue"))
+						 .to_world(door_way((DoorId)hand.door.door, open));
+	return space.to_tracking(way);
+}
+
+void MotionControls::update_door(const ViewSpace &space)
 {
 	for(int i = 0; i < 2; ++i) {
 		auto &hand = m_hands[i];
 		const bool free = door_by_grip() && !m_driver.grips[i].held && !m_cabin.holds(i);
 		const bool pressed = hand.grip_pressed && free;
 		if(pressed) {
+			hand.near_door = m_door.reach(hand.world, settings.control_reach * m_scale / 100.0f,
+										  m_car, m_in_car);
 			m_pointer.take(i);
 		}
+		const bool touching = hand.near_door.door >= 0;
 		const int pointing = m_pointer.active();
-		const bool aimed = free && m_door.target() &&
-						   (pointing < 0 || (pointing == i && m_pointer.target()));
-		const PullAction::Input input{free && hand.grip_down, pressed, aimed,
-									  hand.grip_position, m_body, settings.door_pull / 100.0f};
+		const bool aimed = free && (touching || (m_door.target() &&
+												 (pointing < 0 || (pointing == i && m_pointer.target()))));
+		PullAction::Input input{free && hand.grip_down, pressed, aimed, hand.grip_position, {},
+								settings.door_pull / 100.0f};
 		const bool waiting = !hand.pull.caught;
+		if(waiting && aimed && (pressed || hand.pull.wait > 0.0f)) {
+			hand.door = touching ? hand.near_door : m_door.current();
+			const bool open = m_door.prepare(hand.door);
+			input.way = door_pull_way(space, hand, open);
+			input.both = hand.door.seat && open;
+		}
 		const auto event = hand.pull.update(input, m_door_delta);
 		if(event != PullAction::Event::none && waiting) {
-			hand.door = m_door.current();
+			API::get()->log_info("[Door] grip caught door %d, hand %d, touching %d, in car %d, wish %d",
+								 hand.door.door, i, touching, m_in_car, (int)hand.door.wish);
 		}
 		if(event == PullAction::Event::caught) {
 			haptic(i, 0.02f, 0.4f);
-		} else if(event == PullAction::Event::used) {
-			m_door.toggle(hand.door);
+		} else if(event != PullAction::Event::none) {
+			if(event == PullAction::Event::reversed) {
+				hand.door.wish = CarDoor::Wish::close;
+			}
+			m_door.apply(hand.door);
 			haptic(i, 0.05f, 0.9f);
 		}
 	}
@@ -947,7 +976,7 @@ void MotionControls::on_view(const UEVR_Vector3f &location, const UEVR_Rotatorf 
 		}
 	}
 
-	update_door();
+	update_door(space);
 	m_space = space;
 	HandItem::get().place(item_pose(space));
 	draw_hands(space);
@@ -1306,13 +1335,8 @@ void MotionControls::draw_pointer(const ViewSpace &space, int index)
 void MotionControls::recenter()
 {
 	vr()->recenter_view();
-	if(m_in_car) {
-		constexpr float noticed_by_script = 2.0f;
-		glm::quat offset{1.0f, 0.0f, 0.0f, 0.0f};
-		vr()->get_rotation_offset((UEVR_Quaternionf *)&offset);
-		offset = offset * glm::angleAxis(glm::radians(noticed_by_script), glm::vec3{0.0f, 1.0f, 0.0f});
-		vr()->set_rotation_offset((const UEVR_Quaternionf *)&offset);
-	}
+	StationView::get().accept();
+	API::get()->dispatch_lua_event("pacific_drive_recenter", "");
 	UEVR_Vector3f origin{}, head{};
 	UEVR_Quaternionf rotation{};
 	vr()->get_standing_origin(&origin);

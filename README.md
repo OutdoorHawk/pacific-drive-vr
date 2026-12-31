@@ -76,7 +76,7 @@ Press Play in Steam as usual. VR turns on 10 seconds after the game window appea
 | Stop the engine | Turn the key back |
 | Headlights, wipers | Grab the stalk with grip and move it up or down |
 | Gear lever | Grab with grip, pull for Drive, push for Park |
-| Doors, trunk | Point at the door, hold grip and pull your hand towards you. Works from inside and outside |
+| Doors, trunk | Put your hand on the door or point at it, hold grip and move it the way the door goes: outwards to open, inwards to close. From outside that is pull to open and push to close, from the seat push to open and pull to close. At the open doorway pull towards you to get in |
 | Screens, panels, getting in and out | Point and press the bumper of the same hand |
 | Hood | Bumper |
 

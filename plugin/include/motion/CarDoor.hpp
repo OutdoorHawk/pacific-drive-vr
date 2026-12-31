@@ -13,14 +13,25 @@ class CarDoor
   public:
 	using UObject = uevr::API::UObject;
 
+	enum class Wish
+	{
+		open,
+		close,
+		seat
+	};
+
 	struct Target
 	{
 		UObject *owner{};
 		int door{-1};
+		bool seat{false};
+		Wish wish{Wish::open};
 	};
 
 	void look(UObject *highlight, UObject *car);
-	void toggle(const Target &target);
+	Target reach(const glm::vec3 &point, float distance, UObject *car, bool in_car);
+	bool prepare(Target &target);
+	void apply(const Target &target);
 	void run();
 	bool click(bool pressed, float now);
 	void forget();
@@ -47,9 +58,12 @@ class CarDoor
 
 	Place place_of(UObject *highlight, UObject *car);
 	void report(UObject *highlight);
+	bool find_manager();
+	bool is_open(int door);
 
 	UObject *m_highlight{};
 	UObject *m_manager{};
+	UObject *m_car{};
 	Target m_target{};
 	Target m_pending{};
 	Place m_place{Place::none};

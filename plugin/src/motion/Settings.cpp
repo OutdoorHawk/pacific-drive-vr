@@ -61,7 +61,7 @@ constexpr Toggle toggles[]{
 };
 
 constexpr Slider sliders[]{
-	{general, "DoorPull", "Потянуть дверь на себя (0 – сразу)", &Settings::door_pull, 0.0f, 20.0f, 1.0f, "%.0f см"},
+	{general, "DoorPull", "Ход руки, чтобы открыть или закрыть дверь (0 – сразу)", &Settings::door_pull, 0.0f, 20.0f, 1.0f, "%.0f см"},
 	{general, "Haptics", "Сила вибрации", &Settings::haptics, 0.0f, 1.0f, 0.1f, "%.1f"},
 	{hands, "HandPitch", "Наклон вверх/вниз", &Settings::hand_pitch, -90.0f, 90.0f, 1.0f, "%.0f°"},
 	{hands, "HandYaw", "Поворот внутрь/наружу", &Settings::hand_yaw, -90.0f, 90.0f, 1.0f, "%.0f°"},

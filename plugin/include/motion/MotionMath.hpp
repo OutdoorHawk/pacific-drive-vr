@@ -107,6 +107,11 @@ struct ViewSpace
 		return ue_from_tracking(rotation * v);
 	}
 
+	glm::vec3 to_tracking(const glm::vec3 &v) const
+	{
+		return glm::inverse(rotation) * glm::vec3{v.y, v.z, -v.x};
+	}
+
 	glm::vec3 point(const glm::vec3 &v) const
 	{
 		return location + direction(v - origin) * scale;

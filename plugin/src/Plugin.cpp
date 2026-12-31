@@ -26,6 +26,7 @@
 #include "Math.hpp"
 #include "motion/HoldButton.hpp"
 #include "motion/MotionControls.hpp"
+#include "motion/StationView.hpp"
 #include "motion/OpenXRInput.hpp"
 
 using namespace uevr;
@@ -905,6 +906,7 @@ class PacificDrivePlugin : public uevr::Plugin
 		process_on_level_load(main_character, player_car, delta);
 		process_car_enter_exit(main_character, player_car, delta);
 		process_controller_aim(main_character, player_car, delta);
+		motion::StationView::get().tick(m_player_in_car, delta);
 		process_hand_items(main_character, player_car, delta);
 
 		m_scale_refresh -= delta;
